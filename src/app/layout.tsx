@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteChrome } from "@/components/SiteChrome";
+import { MetaPixel } from "@/components/MetaPixel";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { normalizePublicUrl } from "@/lib/site";
 import "./globals.css";
@@ -45,6 +46,7 @@ export default async function RootLayout({
   return (
     <html lang="id" data-scroll-behavior="smooth" className={`${geistSans.variable} h-full antialiased`}>
       <body className="min-h-full">
+        <MetaPixel />
         <CartProvider>
           <SiteChrome
             header={<SiteHeader />}
