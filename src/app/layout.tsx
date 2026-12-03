@@ -22,7 +22,6 @@ export const metadata: Metadata = {
   },
   description:
     "Faminis Barokah adalah supplier mukena dan daster di Surakarta (Solo), melayani pembelian ecer dan grosir serta menyediakan pilihan oleh-oleh dari Kota Solo.",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "id_ID",

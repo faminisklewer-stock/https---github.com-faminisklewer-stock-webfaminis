@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandSymbol } from "@/components/BrandSymbol";
 import { CustomerAuthForm } from "@/components/auth/AuthForm";
+
+export const metadata: Metadata = {
+  title: "Daftar Member",
+  description: "Daftar member Faminis Barokah untuk mengumpulkan poin dari setiap pembelian online maupun offline.",
+  alternates: { canonical: "/register" },
+  robots: { index: false, follow: true },
+};
 
 export default function CustomerRegistrationPage() {
   return (

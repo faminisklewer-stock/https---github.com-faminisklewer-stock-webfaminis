@@ -44,6 +44,8 @@ export default async function ProductListingPage({ searchParams }: { searchParam
   ]);
   const selectedCategory = categories.find((category) => category.slug === categorySlug);
   const categoryLink = (slug?: string) => {
+    // Without a search term the category landing page is the indexable URL for the same list.
+    if (slug && !searchTerm) return `/${slug}`;
     const query = new URLSearchParams();
     if (slug) query.set("kategori", slug);
     if (searchTerm) query.set("q", searchTerm);

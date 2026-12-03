@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandSymbol } from "@/components/BrandSymbol";
 import { CustomerAuthForm } from "@/components/auth/AuthForm";
+
+export const metadata: Metadata = {
+  title: "Masuk Member",
+  description: "Masuk ke akun member Faminis Barokah untuk melihat poin, voucher, dan riwayat belanja.",
+  alternates: { canonical: "/login" },
+  robots: { index: false, follow: true },
+};
 
 export default function CustomerLoginPage() {
   return (

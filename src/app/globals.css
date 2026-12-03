@@ -1647,6 +1647,7 @@ body {
   font-size: 10px;
 }
 .home-latest-products { min-width: 0; }
+.related-products { margin-top: 45px; padding-top: 22px; border-top: 1px solid var(--line); }
 .home-latest-products .section-heading {
   align-items: center;
   margin-bottom: 9px;

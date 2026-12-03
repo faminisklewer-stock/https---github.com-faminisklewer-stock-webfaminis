@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ProductCard } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductPurchasePanel } from "@/components/cart/ProductPurchasePanel";
 import { ShareProductButton } from "@/components/ShareProductButton";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { StockNotice } from "@/components/StockNotice";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { getProductBySlug } from "@/lib/catalog";
+import { getProductBySlug, getProducts } from "@/lib/catalog";
 import { formatRupiah } from "@/lib/format";
 import { normalizePublicUrl, siteUrl } from "@/lib/site";
 import { getSiteSettings } from "@/lib/site-settings";
@@ -42,6 +43,10 @@ export default async function ProductDetailPage({
   const { slug } = await params;
   const [product, settings] = await Promise.all([getProductBySlug(slug), getSiteSettings()]);
   if (!product) notFound();
+  const categoryProducts = product.categories?.slug
+    ? await getProducts({ categorySlug: product.categories.slug, limit: 9 })
+    : [];
+  const relatedProducts = categoryProducts.filter((item) => item.id !== product.id).slice(0, 8);
 
   const categoryUrl = `${siteUrl}/${product.categories?.slug ?? "produk"}`;
   const productUrl = `${siteUrl}/produk/${product.slug}`;
@@ -51,6 +56,13 @@ export default async function ProductDetailPage({
     LOW_STOCK: "Stok menipis menurut katalog",
     OUT_OF_STOCK: "Habis menurut katalog",
     CONFIRM: "Stok perlu dikonfirmasi",
+  }[product.stock_status];
+  // CONFIRM means the catalog does not know, so no availability is claimed for it.
+  const schemaAvailability = {
+    AVAILABLE: "https://schema.org/InStock",
+    LOW_STOCK: "https://schema.org/LimitedAvailability",
+    OUT_OF_STOCK: "https://schema.org/OutOfStock",
+    CONFIRM: undefined,
   }[product.stock_status];
   const stockMessage = [
     "Halo Admin Faminis Barokah, saya ingin menanyakan detail dan ketersediaan produk ini.",
@@ -68,13 +80,18 @@ export default async function ProductDetailPage({
       name: product.name,
       description: productDescription,
       sku: product.sku,
+      url: productUrl,
+      ...(product.categories?.name ? { category: product.categories.name } : {}),
       brand: { "@type": "Brand", name: "Faminis Barokah" },
-      image: product.product_images.map((image) => image.image_url),
+      image: product.product_images.map((image) => image.image_url.startsWith("/") ? `${siteUrl}${image.image_url}` : image.image_url),
       offers: {
         "@type": "Offer",
         priceCurrency: "IDR",
         price: product.ecer_price,
         url: productUrl,
+        itemCondition: "https://schema.org/NewCondition",
+        ...(schemaAvailability ? { availability: schemaAvailability } : {}),
+        seller: { "@type": "Organization", name: "Faminis Barokah", url: siteUrl },
       },
     },
     {
@@ -137,6 +154,17 @@ export default async function ProductDetailPage({
           <ShareProductButton name={product.name} url={productUrl} />
         </div>
       </div>
+      {relatedProducts.length ? (
+        <section className="home-latest-products related-products" aria-labelledby="related-products-title">
+          <div className="section-heading">
+            <h2 id="related-products-title">{product.categories?.name ? `${product.categories.name} lainnya` : "Produk lainnya"}</h2>
+            <Link href={categoryUrl} className="text-link">Lihat semua</Link>
+          </div>
+          <div className="product-grid">
+            {relatedProducts.map((item) => <ProductCard key={item.id} product={item} />)}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

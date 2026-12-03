@@ -250,7 +250,11 @@ export function getCategoryBySlug(slug: string) {
   return getCachedCategoryBySlug(slug);
 }
 
-export async function getAllActiveSlugs() {
+export type SitemapProduct = Pick<Product, "slug" | "canonical_url" | "updated_at"> & {
+  product_images: Pick<ProductImage, "image_url" | "sort_order">[];
+};
+
+export async function getAllActiveSlugs(): Promise<{ categories: Category[]; products: SitemapProduct[] }> {
   const supabase = getPublicSupabaseClient();
   if (!supabase) {
     return {
@@ -266,7 +270,7 @@ export async function getAllActiveSlugs() {
       .eq("is_active", true),
     supabase
       .from("products")
-      .select(productSelection)
+      .select("slug, canonical_url, updated_at, product_images(image_url, sort_order)")
       .eq("is_active", true),
   ]);
 
@@ -279,6 +283,6 @@ export async function getAllActiveSlugs() {
 
   return {
     categories: (categories.data ?? []) as Category[],
-    products: (products.data ?? []) as Product[],
+    products: (products.data ?? []) as unknown as SitemapProduct[],
   };
 }

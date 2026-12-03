@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductGrid } from "@/components/ProductGrid";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
-import { getCategoryBySlug, getProducts } from "@/lib/catalog";
+import { getCategories, getCategoryBySlug, getProducts } from "@/lib/catalog";
 import { siteUrl } from "@/lib/site";
 
 const localCategorySeo: Record<string, { title: string; description: string; content: string }> = {
@@ -59,7 +59,8 @@ export default async function CategoryPage({
   const { category: slug } = await params;
   const category = await getCategoryBySlug(slug);
   if (!category) notFound();
-  const products = await getProducts({ categorySlug: slug });
+  const [products, allCategories] = await Promise.all([getProducts({ categorySlug: slug }), getCategories()]);
+  const otherCategories = allCategories.filter((item) => item.slug !== category.slug);
   const localSeo = localCategorySeo[category.slug];
   const title = getCategoryTitle(category);
   const description = category.description || `Jelajahi pilihan ${category.name} Faminis Barokah. Tanyakan stok, motif, warna, dan ukuran sebelum melakukan pembayaran.`;
@@ -102,6 +103,9 @@ export default async function CategoryPage({
       />
       <div className="related-categories">
         <h2>Kategori lain</h2>
+        {otherCategories.map((item) => (
+          <Link href={`/${item.slug}`} key={item.id}>{item.name}</Link>
+        ))}
         <Link href="/produk">Semua produk</Link>
         <Link href="/reseller">Program reseller</Link>
       </div>

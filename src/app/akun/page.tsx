@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { redeemVoucher, signOutCustomer } from "./actions";
 import { formatRupiah } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Akun Member",
+  robots: { index: false, follow: false },
+};
 
 export default async function AccountPage({
   searchParams,
