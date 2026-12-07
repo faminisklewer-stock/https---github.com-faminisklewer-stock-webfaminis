@@ -3766,8 +3766,8 @@ a.contact-link-card:hover {
   width: clamp(44px, 10vw, 56px);
   height: clamp(44px, 10vw, 56px);
   position: absolute;
-  top: 15%;
-  right: 4%;
+  top: 2%;
+  right: 2%;
   display: grid;
   place-items: center;
   padding: 0;

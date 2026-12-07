@@ -64,14 +64,14 @@ export function ResellerBannerPopup() {
         className="reseller-popup"
         role="dialog"
         aria-modal="true"
-        aria-label="Gabung Reseller Faminis Barokah"
+        aria-label="Promo WhatsApp Faminis Barokah"
       >
         <button
           ref={closeButtonRef}
           className="reseller-popup-close"
           type="button"
           onClick={() => setIsOpen(false)}
-          aria-label="Tutup banner reseller"
+          aria-label="Tutup pop-up"
         >
           <span aria-hidden="true">×</span>
         </button>
@@ -80,13 +80,13 @@ export function ResellerBannerPopup() {
           href={resellerInviteUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Buka grup WhatsApp reseller Faminis Barokah"
+          aria-label="Buka WhatsApp Faminis Barokah untuk promo menarik"
         >
           <Image
-            src="/images/gabung-reseller-faminis-barokah.png"
-            alt="Gabung Reseller Faminis Barokah. Gabung reseller lebih untung. Harga spesial reseller, banyak promo menarik, dan support tim kami."
-            width={768}
-            height={1152}
+            src="/images/promo-whatsapp-faminis-barokah.webp"
+            alt="WhatsApp sekarang dan dapatkan promo menarik dari Faminis Barokah."
+            width={727}
+            height={1080}
             priority
           />
         </a>
