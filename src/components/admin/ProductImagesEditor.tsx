@@ -3,15 +3,11 @@
 import Image from "next/image";
 import { ChangeEvent, useId, useState } from "react";
 import { getBrowserSupabaseClient } from "@/lib/supabase/browser";
+import { prepareImageForUpload } from "@/lib/image-compress";
 import { isSupportedImageUrl, normalizeGoogleDriveImageUrl } from "@/lib/image-url";
 import type { ProductImage } from "@/types/database";
 
 const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-const fileExtensions: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
 const maxImages = 20;
 
 type EditableImage = {
@@ -82,10 +78,11 @@ export function ProductImagesEditor({ initialImages }: { initialImages: ProductI
     try {
       const supabase = getBrowserSupabaseClient();
       for (const file of files) {
-        const path = `${crypto.randomUUID()}.${fileExtensions[file.type]}`;
-        const { error } = await supabase.storage.from("product-images").upload(path, file, {
-          cacheControl: "3600",
-          contentType: file.type,
+        const prepared = await prepareImageForUpload(file);
+        const path = `${crypto.randomUUID()}.${prepared.extension}`;
+        const { error } = await supabase.storage.from("product-images").upload(path, prepared.body, {
+          cacheControl: "31536000",
+          contentType: prepared.contentType,
           upsert: false,
         });
         if (error) {

@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Vercel's image optimization quota on this plan runs out, after which new sizes return 402
+    // and photos disappear on phones. Uploads are resized in the browser instead (src/lib/image-compress.ts).
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

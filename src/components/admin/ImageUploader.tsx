@@ -2,15 +2,11 @@
 
 import { ChangeEvent, useId, useState } from "react";
 import { getBrowserSupabaseClient } from "@/lib/supabase/browser";
+import { prepareImageForUpload } from "@/lib/image-compress";
 import { isSupportedImageUrl, normalizeGoogleDriveImageUrl } from "@/lib/image-url";
 
 type ImageBucket = "product-images" | "category-images" | "banner-images" | "site-assets";
 const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-const fileExtensions: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
 
 export function ImageUploader({
   bucket,
@@ -67,10 +63,11 @@ export function ImageUploader({
     setStatus("");
     try {
       const supabase = getBrowserSupabaseClient();
-      const path = `${crypto.randomUUID()}.${fileExtensions[file.type]}`;
-      const { error } = await supabase.storage.from(bucket).upload(path, file, {
-        cacheControl: "3600",
-        contentType: file.type,
+      const prepared = await prepareImageForUpload(file);
+      const path = `${crypto.randomUUID()}.${prepared.extension}`;
+      const { error } = await supabase.storage.from(bucket).upload(path, prepared.body, {
+        cacheControl: "31536000",
+        contentType: prepared.contentType,
         upsert: false,
       });
       if (error) {
