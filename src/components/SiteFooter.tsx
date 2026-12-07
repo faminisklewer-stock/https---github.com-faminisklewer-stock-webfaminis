@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ContactPlatformIcon, type ContactPlatform } from "@/components/ContactPlatformIcon";
-import { makeWhatsAppUrl } from "@/lib/format";
+import { adminWhatsAppMessage, makeWhatsAppUrl } from "@/lib/format";
 import { getSiteSettings } from "@/lib/site-settings";
 import { BrandSymbol } from "@/components/BrandSymbol";
 import { FloatingWhatsAppButton } from "@/components/WhatsAppButton";
@@ -17,10 +17,7 @@ export async function SiteFooter() {
     { label: "Google Maps", href: settings?.google_maps_url },
     {
       label: "WhatsApp",
-      href: makeWhatsAppUrl(
-        settings?.whatsapp_admin_number,
-        "Halo Admin Faminis Barokah, saya ingin bertanya tentang produk atau cara pemesanan. Mohon bantuannya.",
-      ),
+      href: makeWhatsAppUrl(settings?.whatsapp_admin_number, adminWhatsAppMessage),
     },
   ];
   for (const channel of externalChannels) {
@@ -74,7 +71,7 @@ export async function SiteFooter() {
       </div>
       <FloatingWhatsAppButton
         number={settings?.whatsapp_admin_number}
-        message="Halo Admin Faminis Barokah, saya ingin bertanya tentang produk atau cara pemesanan. Mohon bantuannya."
+        message={adminWhatsAppMessage}
       />
     </footer>
   );

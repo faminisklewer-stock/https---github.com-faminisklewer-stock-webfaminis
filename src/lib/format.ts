@@ -6,6 +6,9 @@ export function formatRupiah(amount: number) {
   }).format(amount);
 }
 
+export const adminWhatsAppMessage =
+  "Halo Admin Faminis Barokah, saya ingin bertanya tentang produk atau cara pemesanan. Mohon bantuannya.";
+
 export function makeWhatsAppUrl(number: string | null | undefined, message: string) {
   const digits = number?.replace(/\D/g, "");
   const normalized = digits?.startsWith("0")

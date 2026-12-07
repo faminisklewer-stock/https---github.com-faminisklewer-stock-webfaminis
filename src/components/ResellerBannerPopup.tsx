@@ -3,9 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 
-const resellerInviteUrl = "https://chat.whatsapp.com/DUm7GTpGYBJFSGyAC3uO2x?s=cl&p=a&mlu=4&ilr=4";
-
-export function ResellerBannerPopup() {
+export function ResellerBannerPopup({ href }: { href: string }) {
   const [isOpen, setIsOpen] = useState(true);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -77,7 +75,7 @@ export function ResellerBannerPopup() {
         </button>
         <a
           className="reseller-popup-banner-link"
-          href={resellerInviteUrl}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Buka WhatsApp Faminis Barokah untuk promo menarik"

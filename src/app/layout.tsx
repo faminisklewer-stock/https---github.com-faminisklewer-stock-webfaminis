@@ -5,6 +5,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteChrome } from "@/components/SiteChrome";
 import { MetaPixel } from "@/components/MetaPixel";
 import { CartProvider } from "@/components/cart/CartProvider";
+import { ResellerBannerPopup } from "@/components/ResellerBannerPopup";
+import { adminWhatsAppMessage, makeWhatsAppUrl } from "@/lib/format";
+import { getSiteSettings } from "@/lib/site-settings";
 import { normalizePublicUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -42,6 +45,8 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const settings = await getSiteSettings();
+  const adminWhatsAppUrl = makeWhatsAppUrl(settings?.whatsapp_admin_number, adminWhatsAppMessage);
   return (
     <html lang="id" data-scroll-behavior="smooth" className={`${geistSans.variable} h-full antialiased`}>
       <body className="min-h-full">
@@ -50,6 +55,7 @@ export default async function RootLayout({
           <SiteChrome
             header={<SiteHeader />}
             footer={<SiteFooter />}
+            popup={adminWhatsAppUrl ? <ResellerBannerPopup href={adminWhatsAppUrl} /> : null}
           >
             {children}
           </SiteChrome>
