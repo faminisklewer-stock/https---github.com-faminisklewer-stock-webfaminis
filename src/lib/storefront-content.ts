@@ -29,7 +29,7 @@ export const getHomepageContent = unstable_cache(async () => {
       .order("created_at", { ascending: false }),
     supabase
       .from("testimonials")
-      .select("id, customer_name, content, sort_order, is_active, created_at, updated_at")
+      .select("*")
       .eq("is_active", true)
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false }),

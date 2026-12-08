@@ -708,6 +708,7 @@ export async function updateSiteSettings(formData: FormData) {
 const testimonialSchema = z.object({
   customer_name: z.string().trim().min(2).max(100),
   content: z.string().trim().min(5).max(1200),
+  rating: z.union([z.null(), z.coerce.number().int().min(1).max(5)]),
   sort_order: z.coerce.number().int().min(-100000).max(100000),
   is_active: z.boolean(),
 });
@@ -716,6 +717,7 @@ function readTestimonialForm(formData: FormData) {
   return testimonialSchema.safeParse({
     customer_name: formData.get("customer_name"),
     content: formData.get("content"),
+    rating: formData.get("rating") || null,
     sort_order: formData.get("sort_order"),
     is_active: formData.get("is_active") === "on",
   });

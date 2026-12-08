@@ -219,6 +219,7 @@ export type Testimonial = {
   id: string;
   customer_name: string;
   content: string;
+  rating?: number | null;
   sort_order: number;
   is_active: boolean;
   created_at: string;

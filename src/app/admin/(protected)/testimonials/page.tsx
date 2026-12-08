@@ -2,9 +2,25 @@ import { AdminFeedback } from "@/components/admin/AdminFeedback";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { ConfirmSubmitButton } from "@/components/admin/ConfirmSubmitButton";
 import { requireAdmin } from "@/lib/admin";
+import type { Testimonial } from "@/types/database";
 import { createTestimonial, deleteTestimonial, updateTestimonial } from "@/app/admin/actions";
 
 export const dynamic = "force-dynamic";
+
+function RatingField({ defaultValue }: { defaultValue?: number | null }) {
+  return (
+    <label className="field-label">Bintang dari pelanggan
+      <select name="rating" defaultValue={defaultValue ? String(defaultValue) : ""}>
+        <option value="">Tanpa bintang</option>
+        <option value="5">★★★★★ 5 bintang</option>
+        <option value="4">★★★★☆ 4 bintang</option>
+        <option value="3">★★★☆☆ 3 bintang</option>
+        <option value="2">★★☆☆☆ 2 bintang</option>
+        <option value="1">★☆☆☆☆ 1 bintang</option>
+      </select>
+    </label>
+  );
+}
 
 export default async function AdminTestimonialsPage({
   searchParams,
@@ -13,7 +29,7 @@ export default async function AdminTestimonialsPage({
 }) {
   const [{ supabase }, params] = await Promise.all([requireAdmin(), searchParams]);
   const { data, error } = await supabase.from("testimonials")
-    .select("id, customer_name, content, sort_order, is_active, created_at, updated_at")
+    .select("*")
     .order("sort_order")
     .order("created_at", { ascending: false });
 
@@ -44,7 +60,7 @@ export default async function AdminTestimonialsPage({
       <AdminFeedback searchParams={params} />
       <section className="admin-work-queue testimonial-admin-list">
         <h2>Ulasan tersimpan</h2>
-        {data.length ? data.map((testimonial) => (
+        {data.length ? (data as Testimonial[]).map((testimonial) => (
           <details className="testimonial-admin-item" key={testimonial.id}>
             <summary>
               <span>{testimonial.customer_name}</span>
@@ -58,6 +74,7 @@ export default async function AdminTestimonialsPage({
               <label className="field-label">Isi testimoni
                 <textarea name="content" defaultValue={testimonial.content} required minLength={5} maxLength={1200} />
               </label>
+              <RatingField defaultValue={testimonial.rating} />
               <label className="field-label">Urutan tampil
                 <input name="sort_order" type="number" defaultValue={testimonial.sort_order} min="-100000" max="100000" />
               </label>
@@ -87,6 +104,7 @@ export default async function AdminTestimonialsPage({
           <label className="field-label">Isi testimoni
             <textarea name="content" required minLength={5} maxLength={1200} />
           </label>
+          <RatingField defaultValue={5} />
           <label className="field-label">Urutan tampil
             <input name="sort_order" type="number" defaultValue="0" min="-100000" max="100000" />
           </label>

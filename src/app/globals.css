@@ -3620,6 +3620,17 @@ a.contact-link-card:hover {
   border: 1px solid var(--line);
   border-radius: 5px 18px 5px 5px;
 }
+.testimonial-rating {
+  display: flex;
+  gap: 3px;
+  margin: 0 0 12px;
+}
+.testimonial-rating svg {
+  width: 20px;
+  height: 20px;
+  fill: #e4dcd1;
+}
+.testimonial-rating svg.is-filled { fill: #c47800; }
 .testimonial-card blockquote {
   margin: 0;
   color: #34291f;
