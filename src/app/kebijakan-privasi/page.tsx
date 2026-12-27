@@ -27,6 +27,10 @@ export default function PrivacyPage() {
           paragraphs: ["Data pesanan digunakan untuk memeriksa ketersediaan produk, menghubungi pelanggan, dan menangani permintaan tersebut."],
         },
         {
+          title: "Penghitung pengunjung",
+          paragraphs: ["Website menyimpan kode acak di browser Anda untuk menghitung jumlah pengunjung. Kode ini tidak berisi nama, nomor telepon, atau alamat."],
+        },
+        {
           title: "Penyimpanan dan pertanyaan",
           paragraphs: ["Data disimpan pada layanan database Supabase yang dikonfigurasi oleh pengelola Faminis Barokah. Untuk pertanyaan tentang data atau permintaan perubahan, hubungi Admin melalui halaman Kontak."],
         },

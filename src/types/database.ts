@@ -371,6 +371,7 @@ export type Database = {
       };
     };
     Functions: {
+      record_site_visit: { Args: { p_visitor_id: string }; Returns: { today: number; total: number } };
       get_reseller_group_url: { Args: Record<string, never>; Returns: string };
       get_admin_reseller_group_url: { Args: Record<string, never>; Returns: string | null };
       complete_member_transaction: { Args: { p_transaction_id: string }; Returns: number };

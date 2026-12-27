@@ -6,6 +6,7 @@ import { CustomerTestimonials } from "@/components/CustomerTestimonials";
 import { HomePromoCarousel, type HomePromoSlide } from "@/components/HomePromoCarousel";
 import { ProductCard } from "@/components/ProductCard";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
+import { VisitorStats } from "@/components/VisitorStats";
 import { getCategories, getProducts } from "@/lib/catalog";
 import { getSiteSettings } from "@/lib/site-settings";
 import { getHomepageContent } from "@/lib/storefront-content";
@@ -154,6 +155,8 @@ export default async function HomePage() {
             <li><BenefitIcon type="support" /><span><strong>Pesan lewat keranjang</strong><small>Kirim permintaan pesanan melalui WhatsApp</small></span></li>
           </ul>
         </section>
+
+        <VisitorStats />
 
         <section className="home-category-section wrap" aria-labelledby="category-title">
           <h2 className="sr-only" id="category-title">Belanja berdasarkan kategori</h2>

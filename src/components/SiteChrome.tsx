@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { VisitorStatsProvider } from "@/components/VisitorStats";
 
 export function SiteChrome({
   children,
@@ -22,12 +23,12 @@ export function SiteChrome({
   }
 
   return (
-    <>
+    <VisitorStatsProvider>
       <a className="skip-link" href="#konten-utama">Lewati ke konten</a>
       {header}
       <main id="konten-utama">{children}</main>
       {footer}
       {popup}
-    </>
+    </VisitorStatsProvider>
   );
 }
